@@ -1,34 +1,39 @@
-import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Home from "./Components/MainPage/Home";
-import Devzone from "./Components/DevZone/Dev";
-import Account from "./Components/CreateAccount/Account"
-import Client from "./Components/CreateAccount/Client_Supplier/Client"
-import Change from "./Components/ChangePassword/Change";
-import Password from "./Components/ChangePassword/SetPassword/Password"; 
-import Message from './Components/ChangePassword/Notification/Message'
-import Drawer from './Components/Dashboard/Sidebar/Drawer';
-import Dashboard from "./Components/Dashboard/Client&Supplier/Dashboard";
-import TicketHeader from "./Components/Dashboard/Client&Supplier/DrawerCompo/CreateTicket";
+import Home from "./pages/Home";
+import DashboardLayout from "./components/dashboard/DashboardLayout";
+import TicketList from "./components/dashboard/Tickets/TicketList";
+import TicketView from "./components/dashboard/Tickets/TicketView";
+import CreateTicket from "./components/dashboard/Tickets/CreateTicket";
+import MyProfile from "./components/dashboard/Profile/MyProfile";
+import Notification from "./components/dashboard/Notification/Notification";
+import Chat from "./components/dashboard/Chat/Chat";
+import Inbox from "./components/dashboard/Inbox/Inbox";
+import NotFound from "./pages/NotFound";
+import Login from "./components/auth/Login";
+import Register from "./components/auth/Register";
+import ForgotPassword from "./components/auth/ForgotPassword";
+import ResetPassword from "./components/auth/ResetPassword";
 
-const App = () => {
-  
-  return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/auth" element={<Devzone />} />
-        <Route path="/createAccount/Admin" element={<Account/>}/>
-        <Route path="/Client" element={<Client/>}/>
-        <Route path="/changePassword" element={<Change />} />
-        <Route path="/SetPassword" element={<Password/>}/>
-        <Route path="/Notification" element={<Message/>}/>
-        <Route path="/Dashboard" element={<Drawer/>}/>
-        <Route path="/Client&Supplier" element={<Dashboard/>}/>
-        <Route path="/CreateTicket" element={<TicketHeader/>}/>
-      </Routes>
-    </Router>
-  );
-};
+const App = () => (
+  <Router>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
+      <Route path="/dashboard/*" element={<DashboardLayout />}>
+        <Route index element={<TicketList />} />
+        <Route path="tickets/:id" element={<TicketView />} />
+        <Route path="tickets/create" element={<CreateTicket />} />
+        <Route path="profile" element={<MyProfile />} />
+        <Route path="notification" element={<Notification />} />
+        <Route path="chat" element={<Chat />} />
+        <Route path="inbox" element={<Inbox />} />
+      </Route>
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  </Router>
+);
 
 export default App;
